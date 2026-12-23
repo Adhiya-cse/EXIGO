@@ -206,15 +206,7 @@ GEMINI_API_KEY=your_gemini_api_key
 
 Replace `your_gemini_api_key` with your own Google Gemini API key.
 
-### Step 6: Configure Frontend Environment Variables
-
-Create a `.env` file in the project root directory.
-
-```env
-VITE_API_BASE_URL=http://localhost:5000
-```
-
-### Step 7: Start the Backend Server
+### Step 6: Start the Backend Server
 
 From the `server` directory, run:
 
@@ -222,11 +214,7 @@ From the `server` directory, run:
 npm run dev
 ```
 
-The backend will run at:
-
-`http://localhost:5000`
-
-### Step 8: Start the Frontend
+### Step 7: Start the Frontend
 
 Open a new terminal in the project root directory and run:
 
@@ -234,7 +222,15 @@ Open a new terminal in the project root directory and run:
 npm run dev
 ```
 
+Vite forwards analysis and finalization requests to the local backend on port 5000. To use a different backend during development, set `VITE_API_BASE_URL` in a local `.env` file at the project root.
+
 Open the local development URL displayed by Vite in your browser.
+
+---
+
+## Netlify Deployment
+
+The frontend sends analysis and finalization requests to the same site. A Netlify Function forwards both routes to the existing Express backend. It reads `VITE_API_BASE_URL` from the function environment for that deploy context. The URL must point to a backend reachable from Netlify.
 
 ---
 
