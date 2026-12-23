@@ -129,9 +129,12 @@ Generates clarification questions based on the specific uncertainties and missin
 EXIGO/
 │
 ├── server/
+│   ├── app.js
 │   ├── index.js
 │   ├── package.json
 │   └── .gitignore
+├── netlify/
+│   └── server/index.mjs
 │
 ├── src/
 │   ├── components/
@@ -206,15 +209,7 @@ GEMINI_API_KEY=your_gemini_api_key
 
 Replace `your_gemini_api_key` with your own Google Gemini API key.
 
-### Step 6: Configure Frontend Environment Variables
-
-Create a `.env` file in the project root directory.
-
-```env
-VITE_API_BASE_URL=http://localhost:5000
-```
-
-### Step 7: Start the Backend Server
+### Step 6: Start the Backend Server
 
 From the `server` directory, run:
 
@@ -222,11 +217,9 @@ From the `server` directory, run:
 npm run dev
 ```
 
-The backend will run at:
+The backend listens locally on port 5000.
 
-`http://localhost:5000`
-
-### Step 8: Start the Frontend
+### Step 7: Start the Frontend
 
 Open a new terminal in the project root directory and run:
 
@@ -235,6 +228,10 @@ npm run dev
 ```
 
 Open the local development URL displayed by Vite in your browser.
+
+Vite forwards `/api` requests to the local backend. Set `VITE_API_BASE_URL` in the root `.env` only if the local proxy needs a different backend address.
+
+On Netlify, the same `/api` requests go to the Express app through Netlify Server. The hosted app reads `GEMINI_API_KEY` at runtime.
 
 ---
 
