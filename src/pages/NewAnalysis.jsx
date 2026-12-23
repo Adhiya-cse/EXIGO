@@ -33,9 +33,7 @@ export default function NewAnalysis({ onSave }) {
     setLoading(true)
 
     try {
-      const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
-
-      const response = await fetch(`${baseUrl}/api/analyze`, {
+      const response = await fetch('/api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ request: request.trim() })
@@ -58,14 +56,12 @@ export default function NewAnalysis({ onSave }) {
     setFinalizing(true)
 
     try {
-      const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
-
       const formattedAnswers = analysis.clarificationQuestions.map((item, i) => ({
         question: item.question,
         answer: answers[i]?.trim() || 'Not answered'
       }))
 
-      const response = await fetch(`${baseUrl}/api/finalize`, {
+      const response = await fetch('/api/finalize', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
